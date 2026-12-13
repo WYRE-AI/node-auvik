@@ -62,7 +62,7 @@
     "axios": "^1.19.0"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.0.0"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"

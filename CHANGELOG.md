@@ -77,6 +77,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Bump vite to 8.4.3 (via lockfile refresh) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
+
 ### Fixed
 - **Single-resource get/detail/statistics endpoints used wrong paths (404 / 400).** Corrected: single tenant read is `/tenants/detail/{id}` (was `/tenants/{id}`); device details are singular `/inventory/device/detail[/ {id}]` and `/inventory/device/detail/extended` (was plural `/details`, `/info/extended-details`); statistics are `/stat/{type}/{statId}` with `filter[fromTime]`/`filter[interval]`/`filter[thruTime]` params and SNMP-poller stats at `/stat/oid/{statId}` (was bare `/stat/device` etc. with unwrapped params and no statId). `StatisticsOptions` now takes `statId` + `interval`. Added path-assertion tests for tenants/device/statistics.
 
